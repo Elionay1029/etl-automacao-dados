@@ -1,0 +1,7 @@
+﻿id_venda;data_venda;cliente;produto;quantidade;preco_unitario
+V001;2026-01-05;Cliente Aurora;Caderno;2;18,90
+V002;06/01/2026;Cliente Sol;Caneta;10;2.50
+V003;2026-01-07;Cliente Aurora;Mochila;1;149,90
+V004;08/01/2026;Cliente Horizonte;Garrafa;2;39.90
+V005;2026-01-09;Cliente Verde;Caderno;3;18,90
+V013;31/02/2026;Cliente Aurora;Caderno;2;18,90

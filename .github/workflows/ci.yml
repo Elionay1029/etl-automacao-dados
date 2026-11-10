@@ -1,0 +1,52 @@
+name: Testes ETL
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -e .
+      - run: python -m unittest discover -s tests -v
+      - run: python -m etl_automacao --input data/raw --output data/processed
+      - run: python -m etl_automacao --input data/raw --output data/processed
+      - name: Conferir reexecucao idempotente
+        run: python -c "import json; s=json.load(open('data/processed/resumo_execucao.json')); assert s['total_no_banco']==12 and s['receita_total_centavos']==103990 and s['inseridos']==0 and s['inalterados']==12"
+  mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: etl_test_ci
+          MYSQL_USER: etl_test
+          MYSQL_PASSWORD: ci_test_only
+          MYSQL_ROOT_PASSWORD: ci_root_test_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
+    env:
+      TEST_MYSQL_URL: mysql+pymysql://etl_test:ci_test_only@127.0.0.1:3306/etl_test_ci?charset=utf8mb4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -e .
+      - run: python -m unittest discover -s tests -v

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "etl-automacao-dados"
+version = "1.0.0"
+description = "Pipeline ETL de vendas com Python, Pandas, validacao de dados e carga idempotente em SQLite ou MySQL."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "pandas>=2.2,<4",
+  "SQLAlchemy>=2,<3",
+  "openpyxl>=3.1,<4",
+  "PyMySQL[rsa]>=1.1,<2",
+]
+
+[project.scripts]
+etl-vendas = "etl_automacao.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

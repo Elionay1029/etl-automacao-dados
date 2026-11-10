@@ -1,0 +1,50 @@
+[
+  {
+    "id_venda": "V005",
+    "data_venda": "2026-01-09",
+    "cliente": "Cliente Verde",
+    "produto": "Caderno",
+    "quantidade": 3,
+    "preco_unitario": "18,90"
+  },
+  {
+    "id_venda": "V006",
+    "data_venda": "10/01/2026",
+    "cliente": "Cliente Verde",
+    "produto": "Caneta",
+    "quantidade": 5,
+    "preco_unitario": "2.50"
+  },
+  {
+    "id_venda": "V007",
+    "data_venda": "2026-01-11",
+    "cliente": "Cliente Verde",
+    "produto": "Mochila",
+    "quantidade": 2,
+    "preco_unitario": "149,90"
+  },
+  {
+    "id_venda": "V008",
+    "data_venda": "12/01/2026",
+    "cliente": "Cliente Horizonte",
+    "produto": "Garrafa",
+    "quantidade": 1,
+    "preco_unitario": "39.90"
+  },
+  {
+    "id_venda": "V009",
+    "data_venda": "2026-01-13",
+    "cliente": "Cliente Aurora",
+    "produto": "Caderno",
+    "quantidade": 1,
+    "preco_unitario": "18,90"
+  },
+  {
+    "id_venda": "V014",
+    "data_venda": "06/01/2026",
+    "cliente": "Cliente Sol",
+    "produto": "Caneta",
+    "quantidade": 0,
+    "preco_unitario": "2.50"
+  }
+]
