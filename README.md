@@ -1,8 +1,49 @@
 # ETL e Automação de Dados
 
+![Fluxo de extração, validação, carga SQL e relatórios](docs/pipeline.svg)
+
 Pipeline ETL de vendas que reúne arquivos CSV, JSON e Excel, valida os registros e mantém uma base SQL sem duplicar vendas em novas execuções. Gera uma tabela tratada, um relatório por produto e arquivos para acompanhar rejeições e resultados da carga.
 
 Projeto pessoal de portfólio criado em **2026**. Os dados de exemplo são **100% fictícios**, produzidos pelo gerador incluído neste repositório. Não representam clientes, empresas, operações ou resultados profissionais reais.
+
+**Python · pandas · SQLAlchemy · SQLite / MySQL · Docker**
+
+[Rodar a demo](#demonstração-rápida) · [Regras de dados](#entradas-e-regras) · [MySQL](#usar-mysql-com-docker) · [Testes](#executar-os-testes)
+
+## Demonstração rápida
+
+Com Python 3.11+ instalado, clone o repositório e rode a demonstração. Ela cria um banco SQLite e relatórios em uma pasta temporária, executa a carga duas vezes, valida os resultados e apaga somente a pasta temporária dela.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/Elionay1029/etl-automacao-dados.git
+cd etl-automacao-dados
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe scripts/run_demo.py
+```
+
+**Linux/macOS**
+
+```bash
+git clone https://github.com/Elionay1029/etl-automacao-dados.git
+cd etl-automacao-dados
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python scripts/run_demo.py
+```
+
+```text
+DEMONSTRAÇÃO ETL · DADOS FICTÍCIOS
+Entradas: 3 arquivos | 18 linhas
+Qualidade: 3 rejeições | 3 duplicatas descartadas
+Primeira carga: 12 vendas inseridas
+Segunda carga: 0 inseridas | 12 inalteradas
+Receita fictícia: R$ 1.039,90
+```
+
+Para manter o banco e abrir os CSVs gerados, siga a [execução local com SQLite](#começar-no-windows-com-sqlite). Veja também o [resumo JSON da demonstração](docs/resultado-demo.json).
 
 ## O que o projeto demonstra
 
@@ -179,7 +220,8 @@ Em Linux, uma entrada de cron pode usar o interpretador do ambiente virtual e o 
 ```text
 data/raw/                       Entradas fictícias da demonstração
 data/processed/                 Saídas geradas pelo pipeline
-docs/descricao-curriculo.md      Descrição do projeto para o currículo
+docs/                            Ilustração do pipeline, resultado e descrição para currículo
+scripts/run_demo.py               Demo isolada que verifica duas cargas
 scripts/generate_sample_data.py  Gerador reproduzível dos exemplos
 src/etl_automacao/               Pacote e linha de comando
 tests/                          Testes com unittest

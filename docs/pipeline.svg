@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="250" viewBox="0 0 840 250" role="img" aria-labelledby="title desc">
+  <title id="title">ETL de vendas</title>
+  <desc id="desc">Arquivos CSV, JSON e Excel passam por validação e deduplicação, viram tabelas SQLite ou MySQL e alimentam relatórios.</desc>
+  <rect x="0" y="0" width="840" height="250" rx="24" fill="#0b1626"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="36" y="48" fill="#9be9d8" font-size="14" font-weight="700" letter-spacing="1.9">PORTFÓLIO  /  ENGENHARIA DE DADOS</text>
+    <text x="36" y="82" fill="#f1f5f9" font-size="29" font-weight="750">ETL de vendas</text>
+    <text x="36" y="109" fill="#b9c8d8" font-size="15">De três formatos de entrada a uma base auditável, sem duplicar registros.</text>
+    <g fill="#14263c" stroke="#2b4965">
+      <rect x="36" y="132" width="174" height="80" rx="12"/><rect x="234" y="132" width="174" height="80" rx="12"/>
+      <rect x="432" y="132" width="174" height="80" rx="12"/><rect x="630" y="132" width="174" height="80" rx="12"/>
+    </g>
+    <g stroke="#71d9c3" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M215 172h12m-4-4 4 4-4 4"/><path d="M413 172h12m-4-4 4 4-4 4"/><path d="M611 172h12m-4-4 4 4-4 4"/>
+    </g>
+    <g fill="#f1f5f9" font-size="16" font-weight="720">
+      <text x="52" y="162">01 · Extração</text><text x="250" y="162">02 · Validação</text>
+      <text x="448" y="162">03 · Banco SQL</text><text x="646" y="162">04 · Relatórios</text>
+    </g>
+    <g fill="#b9c8d8" font-size="13">
+      <text x="52" y="188">CSV, JSON e Excel</text><text x="250" y="188">Erros e duplicatas</text>
+      <text x="448" y="188">SQLite ou MySQL</text><text x="646" y="188">CSV e trilha JSON</text>
+    </g>
+  </g>
+</svg>
