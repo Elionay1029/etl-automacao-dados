@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="348" viewBox="0 0 840 348" role="img" aria-labelledby="title desc">
+  <title id="title">ETL de vendas — demonstração com dados fictícios</title>
+  <desc id="desc">3 arquivos, 18 linhas, 3 rejeições e 3 duplicatas. Primeira carga: 12 inseridas. Segunda carga: 0 inseridas, 12 inalteradas. Receita fictícia R$ 1.039,90.</desc>
+  <rect width="840" height="348" rx="24" fill="#0b1626"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="36" y="38" fill="#9be9d8" font-size="14" font-weight="700" letter-spacing="1.2">DEMONSTRAÇÃO / DADOS FICTÍCIOS</text>
+    <text x="36" y="76" fill="#f1f5f9" font-size="29" font-weight="750">Da entrada ao banco SQL</text>
+    <text x="36" y="104" fill="#b9c8d8" font-size="15">Resultados de duas execuções reais do pipeline sobre a massa de exemplo.</text>
+    <g fill="#14263c" stroke="#2b4965">
+      <rect x="36" y="126" width="246" height="81" rx="12"/>
+      <rect x="297" y="126" width="246" height="81" rx="12"/>
+      <rect x="558" y="126" width="246" height="81" rx="12"/>
+      <rect x="36" y="222" width="374" height="90" rx="12"/>
+      <rect x="425" y="222" width="379" height="90" rx="12"/>
+    </g>
+    <g fill="#b9c8d8" font-size="14">
+      <text x="54" y="150">Entrada · 3 arquivos</text>
+      <text x="315" y="150">Registros rejeitados</text>
+      <text x="576" y="150">Duplicatas descartadas</text>
+      <text x="54" y="246">Primeira carga</text>
+      <text x="443" y="246">Segunda carga</text>
+    </g>
+    <g font-size="26" font-weight="700">
+      <text id="linhas" x="54" y="184" fill="#f1f5f9">18 linhas</text>
+      <text id="rejeicoes" x="315" y="184" fill="#fdbf80">3 rejeições</text>
+      <text id="duplicatas" x="576" y="184" fill="#c4b5fd">3 duplicatas</text>
+      <text id="inseridos-primeira" x="54" y="280" fill="#9be9d8">12 inseridas</text>
+      <text id="inseridos-segunda" x="443" y="280" fill="#9be9d8">0 inseridas</text>
+    </g>
+    <text id="receita" x="54" y="298" fill="#b9c8d8" font-size="14">Receita fictícia: R$ 1.039,90</text>
+    <text id="inalterados" x="443" y="298" fill="#b9c8d8" font-size="14">12 inalteradas · 12 vendas no banco</text>
+    <text x="36" y="333" fill="#9be9d8" font-size="13">Demonstração local / SQLite · sem dados de clientes reais</text>
+  </g>
+</svg>
