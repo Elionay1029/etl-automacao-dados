@@ -112,6 +112,18 @@ Se o PowerShell bloquear a ativação do ambiente virtual, use seu interpretador
 
 Não é necessário mudar a política de execução do Windows para seguir esse caminho.
 
+## Auditoria de qualidade antes da carga
+
+Em um ambiente com o pacote instalado:
+
+~~~bash
+python -m etl_automacao --input data/raw --audit-only
+~~~
+
+O modo auditoria lê os mesmos CSV, JSON e XLSX e aplica as mesmas regras de validação e deduplicação da carga normal. Retorna JSON apenas no terminal, com contagens por arquivo e totais de linhas válidas, rejeições, duplicatas, vendas únicas e receita do lote em centavos. A massa fictícia incluída deve produzir 18 linhas extraídas, 15 válidas, 3 rejeitadas, 3 duplicatas, 12 vendas únicas e receita de 103990 centavos. Esses totais são do lote de entrada, não do banco acumulado: não antecipam inserções ou atualizações.
+
+Nenhum banco é configurado ou conectado e nenhum relatório é criado ou sobrescrito; `--output` e `--database-url` são ignorados nesse modo. A auditoria sem registros válidos retorna `auditoria_sem_registros_validos` para permitir diagnóstico; erros de leitura, esquema ou IDs conflitantes interrompem o comando com código 2, como na carga normal. Utilize o modo normal somente após conferir o resultado.
+
 ## Entradas e regras
 
 O diretório de entrada pode conter mais de um arquivo e formato. Cada arquivo deve ter estes campos:
