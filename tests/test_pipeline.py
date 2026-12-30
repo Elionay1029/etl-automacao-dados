@@ -37,7 +37,7 @@ COUNTERS = (
 )
 
 
-def sale(identifier: str = "V001", **changes: object) -> dict[str, object]:
+def sale(identifier: str | int | None = "V001", **changes: object) -> dict[str, object]:
     record: dict[str, object] = {
         "id_venda": identifier,
         "data_venda": "2025-01-10",
@@ -175,6 +175,28 @@ class PipelineTests(unittest.TestCase):
         summary = json.loads((self.output_dir / "resumo_execucao.json").read_text(encoding="utf-8"))
         for key in COUNTERS:
             self.assertEqual(summary[key], result[key], key)
+
+    def test_json_integer_ids_keep_exact_precision_with_missing_id(self) -> None:
+        first = 9007199254740992
+        second = first + 1
+        missing = sale()
+        missing.pop("id_venda")
+        path = self.write_json("ids.json", [
+            sale(first, preco_unitario=0.1), sale(second), missing, sale(None),
+        ])
+
+        result = self.run_etl(path)
+        self.assertEqual(result["linhas_validas"], 2)
+        self.assertEqual(result["linhas_rejeitadas"], 2)
+        self.assertEqual(result["duplicatas_removidas"], 0)
+        self.assertEqual(result["inseridos"], 2)
+        self.assertEqual(result["receita_total_centavos"], 2520)
+        self.assertEqual([row["id_venda"] for row in self.database_rows()],
+                         [str(first), str(second)])
+        self.assertEqual([row["linha"] for row in self.read_output_csv("rejeitados.csv")], ["4", "5"])
+        rerun = self.run_etl(path)
+        self.assertEqual(rerun["inseridos"], 0)
+        self.assertEqual(rerun["inalterados"], 2)
 
     def test_rerun_is_idempotent(self) -> None:
         path = self.write_csv("vendas.csv", [sale(), sale("V002")])

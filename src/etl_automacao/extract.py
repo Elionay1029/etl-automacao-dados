@@ -56,6 +56,8 @@ def read_frame(path: Path) -> pd.DataFrame:
                                 object_pairs_hook=_json_object)
         if not isinstance(records, list) or not records or not all(isinstance(row, dict) for row in records):
             raise ValueError('JSON deve conter um array nao vazio de objetos de venda.')
-        return pd.DataFrame.from_records(records)
+        # Missing IDs can otherwise make pandas cast an integer column to float,
+        # rounding large identifiers before validation. Retain JSON scalar types.
+        return pd.DataFrame(records, dtype=object)
     except (ValueError, OSError, ImportError) as error:
         raise ValueError(f'Falha ao ler {path.name}: {error}') from error

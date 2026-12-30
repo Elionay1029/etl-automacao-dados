@@ -127,7 +127,7 @@ O diretório de entrada pode conter mais de um arquivo e formato. Cada arquivo d
 
 CSV aceita separador vírgula ou ponto e vírgula. O JSON de exemplo é uma lista de objetos, com as mesmas chaves da tabela. Para Excel, a leitura usa a primeira aba. Preços em texto no JSON e Excel preservam sua representação decimal original.
 
-Cabeçalhos duplicados ou que se tornem iguais após a normalização são rejeitados. Objetos JSON com chaves duplicadas também interrompem o lote. As datas devem estar entre os anos 1000 e 9999, intervalo compartilhado pelos bancos suportados. IDs são sensíveis a maiúsculas e acentos nos dois bancos.
+Cabeçalhos duplicados ou que se tornem iguais após a normalização são rejeitados. Objetos JSON com chaves duplicadas também interrompem o lote. Identificadores inteiros no JSON são preservados exatamente, mesmo se outro registro tiver ID ausente ou nulo; apenas as linhas inválidas são rejeitadas. Para IDs com zeros à esquerda, use texto. As datas devem estar entre os anos 1000 e 9999, intervalo compartilhado pelos bancos suportados. IDs são sensíveis a maiúsculas e acentos nos dois bancos.
 
 IDs repetidos com o mesmo conteúdo normalizado são reduzidos a uma única venda no lote. Se o mesmo ID tiver conteúdos diferentes no mesmo lote, a execução é interrompida antes da gravação no banco: a origem precisa ser corrigida, sem escolher silenciosamente uma versão.
 
