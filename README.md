@@ -43,6 +43,16 @@ Segunda carga: 0 inseridas | 12 inalteradas
 Receita fictícia: R$ 1.039,90
 ```
 
+![Cartão da demonstração: 18 linhas, 3 rejeições, 3 duplicatas, 12 inserções na primeira carga e nenhuma na segunda](docs/resultado-demo.svg)
+
+O cartão acima é produzido diretamente pelas duas execuções do pipeline, sem depender de biblioteca gráfica. Para regenerá-lo, execute, em um ambiente com o pacote instalado:
+
+```bash
+python scripts/run_demo.py --svg docs/resultado-demo.svg
+```
+
+O caminho indicado é sobrescrito somente quando a opção `--svg` é informada. Um teste automatizado compara uma nova execução com a imagem publicada, detectando divergências.
+
 Para manter o banco e abrir os CSVs gerados, siga a [execução local com SQLite](#começar-no-windows-com-sqlite). Veja também o [resumo JSON da demonstração](docs/resultado-demo.json).
 
 ## O que o projeto demonstra
