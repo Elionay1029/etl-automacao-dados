@@ -77,6 +77,10 @@ Extração -> Normalização -> Validação -> Deduplicação
                                 Dados tratados e relatórios
 ```
 
+## Arquitetura e modelo de dados
+
+A persistência usa uma única tabela `vendas`, compartilhada por SQLite e MySQL. Veja o [diagrama SQL, restrições e responsabilidades de cada módulo](docs/arquitetura.md), fiel ao esquema que o código cria, e as [consultas de análise](sql/analises.sql).
+
 ## Começar no Windows com SQLite
 
 Requisitos: **Python 3.11 ou superior** e um terminal PowerShell. SQLite já faz parte da biblioteca padrão do Python; Docker e MySQL são opcionais nesta primeira execução.
