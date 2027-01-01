@@ -9,7 +9,7 @@ import sys
 from sqlalchemy.engine import URL
 from sqlalchemy.exc import SQLAlchemyError
 
-from .pipeline import run_pipeline
+from .pipeline import audit_batch, run_pipeline
 
 
 def database_configuration(argument: str | None) -> str | URL:
@@ -33,9 +33,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--input', default='data/raw', help='Pasta ou arquivo de entrada (padrao: data/raw).')
     parser.add_argument('--output', default='data/processed', help='Pasta dos relatorios (padrao: data/processed).')
     parser.add_argument('--database-url', help='URL SQLAlchemy; alternativa: variavel DATABASE_URL.')
+    parser.add_argument("--audit-only", action="store_true", help="Audita o lote em JSON no terminal, sem banco ou arquivos de saida.")
     arguments = parser.parse_args(argv)
     try:
-        summary = run_pipeline(arguments.input, arguments.output, database_configuration(arguments.database_url))
+        if arguments.audit_only:
+            summary = audit_batch(arguments.input)
+        else:
+            summary = run_pipeline(arguments.input, arguments.output, database_configuration(arguments.database_url))
     except SQLAlchemyError:
         print('Erro no banco de dados. Confira conexao, credenciais e disponibilidade do servico; carga nao concluida.', file=sys.stderr)
         return 2

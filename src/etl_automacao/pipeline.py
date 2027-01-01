@@ -40,23 +40,21 @@ def write_json(path: Path, content: dict) -> None:
     os.replace(temporary, path)
 
 
-def run_pipeline(input_path: str | Path, output_dir: str | Path,
-                 database_url: str | URL = 'sqlite:///data/warehouse.db') -> dict:
-    started = perf_counter()
-    start_time = datetime.now(timezone.utc).isoformat()
-    files = discover_files(input_path)
-    destination = Path(output_dir)
-    # Report files must not overwrite raw input, even with custom filenames.
-    if destination.resolve() == (Path(input_path) if Path(input_path).is_dir() else Path(input_path).parent).resolve():
-        raise ValueError('Use uma pasta de saida diferente da pasta dos dados de entrada.')
+def _prepare_batch(files: list[Path]) -> tuple:
+    """Apply the same extraction, validation and deduplication to load and audit."""
     valid, rejected = [], []
     extracted = 0
+    sources = []
     for path in files:
         frame = read_frame(path)
         records, errors = transform_frame(frame, path.name)
         extracted += len(frame)
         valid.extend(records)
         rejected.extend(errors)
+        sources.append({
+            "arquivo": path.name, "linhas_extraidas": len(frame),
+            "linhas_validas": len(records), "linhas_rejeitadas": len(errors),
+        })
     unique: dict[str, dict] = {}
     duplicates = 0
     for record in valid:
@@ -68,6 +66,37 @@ def run_pipeline(input_path: str | Path, output_dir: str | Path,
             duplicates += 1
         else:
             unique[identifier] = record
+    return extracted, valid, rejected, unique, duplicates, sources
+
+
+def audit_batch(input_path: str | Path) -> dict:
+    """Preview input quality using the production rules; no database or report writes."""
+    files = discover_files(input_path)
+    extracted, valid, rejected, unique, duplicates, sources = _prepare_batch(files)
+    return {
+        'status': 'auditoria_concluida' if unique else 'auditoria_sem_registros_validos',
+        'arquivos_processados': len(files),
+        'fontes': sources,
+        'linhas_extraidas': extracted,
+        'linhas_validas': len(valid),
+        'linhas_rejeitadas': len(rejected),
+        'duplicatas_removidas': duplicates,
+        'vendas_unicas_no_lote': len(unique),
+        'receita_lote_centavos': sum(row['valor_total_centavos'] for row in unique.values()),
+        'quantidade_lote': sum(row['quantidade'] for row in unique.values()),
+    }
+
+
+def run_pipeline(input_path: str | Path, output_dir: str | Path,
+                 database_url: str | URL = 'sqlite:///data/warehouse.db') -> dict:
+    started = perf_counter()
+    start_time = datetime.now(timezone.utc).isoformat()
+    files = discover_files(input_path)
+    destination = Path(output_dir)
+    # Report files must not overwrite raw input, even with custom filenames.
+    if destination.resolve() == (Path(input_path) if Path(input_path).is_dir() else Path(input_path).parent).resolve():
+        raise ValueError('Use uma pasta de saida diferente da pasta dos dados de entrada.')
+    extracted, valid, rejected, unique, duplicates, _ = _prepare_batch(files)
     destination.mkdir(parents=True, exist_ok=True)
     if not unique:
         write_csv(destination / 'rejeitados.csv', REJECT_FIELDS, rejected)
